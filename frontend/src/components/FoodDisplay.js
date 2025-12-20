@@ -1,17 +1,17 @@
 import React, { useContext } from "react";
 import { StoreContext } from "../context/StoreContext";
 import FoodItemCard from "./FoodItemCard";
+import FoodDisplaySkeleton from "./FoodDisplaySkeleton";
 
 const FoodDisplay = () => {
   const { foodItems,url } = useContext(StoreContext);
-  //console.log("Food items in display:", foodItems);
   if(foodItems.length===0){
-    return <p className='text-3xl text-green-600 text-center'>Loading ...</p>
+    return <FoodDisplaySkeleton/> 
   }
 
   return (
     <section>
-      <h1 className="text-3xl sm:text-4xl md:text-5xl text-green-600 mb-5 px-4 sm:px-10 md:mx-40">
+      <h1 className="text-3xl sm:text-4xl md:text-5xl text-red-600 mb-5 px-4 sm:px-10 md:mx-40">
         Best dishes near you :)
       </h1>
 

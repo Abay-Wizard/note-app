@@ -1,6 +1,5 @@
 import React, { useContext } from "react";
 import { StoreContext } from "../context/StoreContext";
-import {Link} from 'react-router-dom'
 
 const FoodItemCard = ({ id, name, price, description, image }) => {
   const { cartItems, addToCart, removeFromCart } = useContext(StoreContext);
@@ -29,7 +28,7 @@ const FoodItemCard = ({ id, name, price, description, image }) => {
           ${price}
         </span>
 
-        {!cartItems[id] ? (
+        {!cartItems?.[id] ? (
           <button
             onClick={() => addToCart(id)}
             className="bg-purple-600 text-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-full 
@@ -51,7 +50,7 @@ const FoodItemCard = ({ id, name, price, description, image }) => {
             </button>
 
             <p className="text-green-700 font-bold text-base sm:text-lg">
-              {cartItems[id]}
+              {cartItems?.[id]}
             </p>
 
             <button

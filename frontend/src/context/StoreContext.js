@@ -18,7 +18,6 @@ const StoreContextProvider = (props) => {
 
   const getCartData=async(token)=>{
     const res=await axios.get(`${url}/api/cart/get`,{headers:{token}})
-    //console.log(res.data)
     setCartItems(res.data.cartData)
   }
 
@@ -43,7 +42,7 @@ const StoreContextProvider = (props) => {
   const getTotalCart = () => {
     let totalPrice = 0;
     foodItems.forEach((item) => {
-      if (cartItems[item._id] > 0) {
+      if (cartItems?.[item._id] > 0) {
         totalPrice += cartItems[item._id] * item.price;
       }
     });
@@ -51,14 +50,14 @@ const StoreContextProvider = (props) => {
   };
 
   const getTotalItems = () => {
-    let totalItems = 0;
-    foodItems.forEach((item) => {
-      if (cartItems[item._id] > 0) {
-        totalItems += cartItems[item._id];
-      }
-    });
-    return totalItems;
-  };
+  let totalItems = 0;
+  foodItems.forEach((item) => {
+    if (cartItems?.[item._id] > 0) {
+      totalItems += cartItems[item._id];
+    }
+  });
+  return totalItems;
+};
 
   useEffect(() => {
     const loadData = async () => {
